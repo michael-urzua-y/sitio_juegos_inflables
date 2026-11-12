@@ -335,9 +335,9 @@
     var items = Cart.list();
     var varios = items.length > 1 || (items[0] && items[0].qty > 1);
     var lineas = [
-      "🌐 *COTIZACIÓN WEB* · Ref. " + ref,
+      "*COTIZACIÓN WEB* · Ref. " + ref,
       "",
-      "¡Hola " + SITE.nombre + "! 👋",
+      "¡Hola " + SITE.nombre + "!",
       "Mi nombre es *" + limpio("nombre", 60) + "* y quiero cotizar para el *" + fechaEnPalabras(valor("fecha")) +
         "*, en la comuna de *" + limpio("comuna", 40) + "*, " + (varios ? "los siguientes juegos:" : "el siguiente juego:"),
       ""
@@ -347,10 +347,10 @@
     });
     lineas.push(
       "",
-      "💰 Total referencial: *" + precio(Cart.total()) + "*",
+      "*Total referencial:* " + precio(Cart.total()),
       ""
     );
-    if (valor("detalles")) lineas.push("📝 Detalles del evento: " + limpio("detalles", 300), "");
+    if (valor("detalles")) lineas.push("*Detalles del evento:* " + limpio("detalles", 300), "");
     lineas.push(
       "¿Tienen disponibilidad? ¡Muchas gracias!",
       "_Enviado desde " + window.location.hostname + "_"

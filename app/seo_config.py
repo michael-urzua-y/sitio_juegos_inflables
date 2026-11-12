@@ -25,7 +25,8 @@ SEO = {
         "arriendo de juegos inflables", "juegos inflables", "castillos inflables", "toboganes inflables",
         "juegos de destreza",
         "juegos mecánicos", "juegos mecanizados", "toro mecánico", "reloj derribador",
-        "juegos interactivos", "zona infantil", "piscina de pelotas",
+        "juegos interactivos",
+        "carros de comida", "carro de completos", "máquina de helados soft", "arriendo de carro de completos",
         "juegos electrónicos", "simulador de carreras", "máquina de baile",
         "juegos de salón", "mesa de pool", "taca taca", "ping pong", "arcade",
         "juegos típicos chilenos", "juegos para fiestas patrias", "rayuela",
@@ -36,7 +37,7 @@ SEO = {
     # Descripción para Google y redes (ideal: menos de 160 caracteres)
     "seo_descripcion": (
         "Entretención para eventos en Santiago: juegos inflables, toro mecánico, electrónicos, "
-        "de destreza, de salón, típicos y de agua, entre otros. Instalación incluida."
+        "de salón, típicos, de agua y carros de comida. Instalación incluida."
     ),
 
     # Ubicación (títulos "Arriendo de X en {ciudad}" y dirección en Schema.org)

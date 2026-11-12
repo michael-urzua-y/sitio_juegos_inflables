@@ -2,7 +2,7 @@ from datetime import date, datetime
 from xml.sax.saxutils import escape
 
 from flask import (Response, current_app, render_template, request, send_file,
-                   send_from_directory, url_for)
+                   redirect, send_from_directory, url_for)
 
 from app.marca import MARCA
 from app.models import Categoria
@@ -32,8 +32,14 @@ def catalogo_completo():
     return _listado()
 
 
+# Categorías renombradas: la dirección antigua redirige a la nueva (enlaces ya compartidos)
+CATEGORIAS_RENOMBRADAS = {"zona-infantil": "carros-de-comida"}
+
+
 @bp.route("/categoria/<slug>")
 def categoria(slug):
+    if slug in CATEGORIAS_RENOMBRADAS and not Categoria.query.filter_by(slug=slug).first():
+        return redirect(url_for(".categoria", slug=CATEGORIAS_RENOMBRADAS[slug]), 301)
     return _listado(Categoria.query.filter_by(slug=slug).first_or_404())
 
 

@@ -57,7 +57,8 @@ def asset(filename):
     return url_for("static", filename=filename, v=_version(current_app.static_folder, filename))
 
 
-ORIGEN_WEB = "🌐 *Mensaje desde el sitio web*"
+# Sin emojis: WhatsApp Web y de escritorio los rompen (muestran �) cuando llegan por el enlace wa.me.
+ORIGEN_WEB = "*Mensaje desde el sitio web*"
 
 
 def wa_url(texto=None):

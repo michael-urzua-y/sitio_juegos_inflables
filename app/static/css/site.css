@@ -114,8 +114,8 @@
 .cat::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,195,30,.22),transparent);transition:transform .5s var(--ease)}
 .cat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
 .cat:hover::after{transform:scale(1.6)}
-.cat__ic{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;color:#fff;margin-bottom:.6rem;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
-.cat__ic .ic{width:28px;height:28px}
+.cat__ic{display:grid;place-items:center;width:66px;height:66px;border-radius:18px;color:#fff;margin-bottom:.6rem;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+.cat__ic .ic{width:36px;height:36px;stroke-width:1.8}
 .cat strong{font-family:var(--font-display);font-size:1.2rem;font-weight:600}
 .cat small{color:var(--muted);font-size:.9rem;line-height:1.5}
 .cat__go{display:inline-flex;align-items:center;gap:.35rem;margin-top:auto;padding-top:.6rem;font-weight:700;color:var(--primary);font-size:.9rem}
@@ -351,8 +351,8 @@ body.no-scroll{overflow:hidden}
   .hero__img figcaption{font-size:.68rem;padding:.35rem .5rem;flex-direction:column;gap:0}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
   .cat{padding:1rem}
-  .cat__ic{width:44px;height:44px;border-radius:13px}
-  .cat__ic .ic{width:22px;height:22px}
+  .cat__ic{width:54px;height:54px;border-radius:15px}
+  .cat__ic .ic{width:30px;height:30px}
   .cat strong{font-size:1rem;line-height:1.2}
   .cat small{display:none}
   .cat__go{font-size:.8rem}

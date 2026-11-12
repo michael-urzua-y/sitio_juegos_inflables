@@ -2,6 +2,15 @@ from app.extensions import db
 
 # Íconos disponibles: identificador interno (símbolo SVG) -> nombre visible en el admin
 ICONOS = {
+    "bounce": "Castillo inflable",
+    "foodcart": "Carro de comida",
+    "bull": "Toro mecánico",
+    "dart": "Diana con dardo (interactivos)",
+    "horse": "Caballito (zona infantil)",
+    "arcade": "Máquina arcade (electrónicos)",
+    "pool": "Mesa de pool (salón)",
+    "trompo": "Trompo (juegos típicos)",
+    "splash": "Tobogán acuático (juegos de agua)",
     "castle": "Castillo (inflables)",
     "gear": "Engranaje (mecánicos)",
     "target": "Diana (interactivos)",

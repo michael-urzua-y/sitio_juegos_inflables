@@ -10,12 +10,12 @@ AJUSTES = {
     "slogan": "Entretención para cumpleaños, colegios y empresas",
     "hero_titulo": "Entretención que hace tu evento *inolvidable*",
     "hero_subtitulo": "Juegos inflables, toro mecánico, juegos electrónicos, de destreza, de salón, típicos y de "
-                      "agua, entre otros. Despacho, instalación y retiro incluidos. Arma tu cotización en "
-                      "segundos y recíbela por WhatsApp.",
+                      "agua, además de carros de comida. Despacho, instalación y retiro incluidos. Arma tu "
+                      "cotización en segundos y recíbela por WhatsApp.",
     "whatsapp": "56912345678",
     "telefono": "+56 9 1234 5678",
     "email": "contacto@entretencionessantos.cl",
-    "instagram": "https://instagram.com/",
+    "instagram": "https://www.instagram.com/entretenciones.santos/",
     "facebook": "https://facebook.com/",
     "zona": "Santiago y alrededores",
     "horario": "Lunes a domingo, 9:00 a 21:00",
@@ -27,8 +27,12 @@ AJUSTES = {
 # editó en el admin), se reemplaza por el valor actual de AJUSTES al iniciar.
 TEXTOS_ANTERIORES = {
     "slogan": ["Arriendo de juegos inflables para eventos"],
+    "instagram": ["https://instagram.com/"],
     "hero_titulo": ["Juegos inflables que hacen tu evento *inolvidable*"],
     "hero_subtitulo": [
+        "Juegos inflables, toro mecánico, juegos electrónicos, de destreza, de salón, típicos y de "
+        "agua, entre otros. Despacho, instalación y retiro incluidos. Arma tu cotización en "
+        "segundos y recíbela por WhatsApp.",
         "Castillos, toboganes, acuáticos y mucho más. Despacho, instalación y retiro incluidos. "
         "Arma tu cotización en segundos y recíbela por WhatsApp.",
         "Inflables, juegos mecánicos, de salón, típicos, de agua y mucho más. Despacho, instalación y "
@@ -52,27 +56,48 @@ BLOQUES = [
     {"tipo": "faq", "titulo": "¿Por cuántas horas es el arriendo?", "texto": "El arriendo estándar considera hasta 5 horas de uso. Si necesitas más tiempo, indícalo en tu cotización."},
     {"tipo": "faq", "titulo": "¿Qué necesito para instalar un inflable?", "texto": "Una superficie plana (pasto, cemento o baldosa) y un enchufe a menos de 20 metros. Nosotros llevamos todo lo demás."},
     {"tipo": "faq", "titulo": "¿Cómo reservo mi fecha?", "texto": "Envía tu cotización por WhatsApp. Confirmamos disponibilidad y reservas con un abono del 50%."},
-    {"tipo": "faq", "titulo": "¿Qué pasa si llueve?", "texto": "Si el clima no permite el uso seguro de los juegos, reprogramamos tu evento sin costo."},
+    {"tipo": "faq", "titulo": "¿Qué pasa si llueve?", "texto": "Los juegos se pueden usar con lluvia siempre que estén instalados bajo techo. Si el evento es al aire libre y el clima no permite usarlos de forma segura, reprogramamos tu evento sin costo."},
+    {"tipo": "faq", "titulo": "¿Tiene que haber alguien en la entrega y el retiro?", "texto": "Sí. Al momento de la entrega y del retiro debe haber un adulto en el lugar para recibir los juegos, indicarnos dónde instalarlos y entregarlos al terminar el evento."},
 ]
 
 CATEGORIAS = [
-    {"slug": "juegos-inflables", "nombre": "Inflables", "icono": "castle",
+    {"slug": "juegos-inflables", "nombre": "Inflables", "icono": "bounce",
      "descripcion": "Castillos, toboganes, obstáculos y mucho más."},
-    {"slug": "juegos-mecanicos", "nombre": "Mecánicos", "icono": "gear",
+    {"slug": "juegos-mecanicos", "nombre": "Mecánicos", "icono": "bull",
      "descripcion": "Toro mecánico, reloj derribador y desafíos."},
-    {"slug": "juegos-interactivos", "nombre": "Interactivos", "icono": "target",
+    {"slug": "juegos-interactivos", "nombre": "Interactivos", "icono": "dart",
      "descripcion": "Juegos de habilidad, competencia y entretención."},
-    {"slug": "zona-infantil", "nombre": "Zona Infantil", "icono": "smile",
-     "descripcion": "Opciones pensadas especialmente para los más pequeños."},
-    {"slug": "juegos-electronicos", "nombre": "Electrónicos", "icono": "gamepad",
+    {"slug": "carros-de-comida", "nombre": "Carros de Comida", "icono": "foodcart",
+     "descripcion": "Máquina de helados soft, carro de completos y más para tu evento."},
+    {"slug": "juegos-electronicos", "nombre": "Electrónicos", "icono": "arcade",
      "descripcion": "Juegos electrónicos para grandes y chicos."},
-    {"slug": "juegos-de-salon", "nombre": "Juegos de Salón", "icono": "ball8",
+    {"slug": "juegos-de-salon", "nombre": "Juegos de Salón", "icono": "pool",
      "descripcion": "Pool, taca taca, ping pong, arcade y más."},
-    {"slug": "juegos-tipicos", "nombre": "Juegos Típicos", "icono": "kite",
+    {"slug": "juegos-tipicos", "nombre": "Juegos Típicos", "icono": "trompo",
      "descripcion": "Tradición chilena para celebraciones y Fiestas Patrias."},
-    {"slug": "juegos-de-agua", "nombre": "Juegos de Agua", "icono": "drop",
+    {"slug": "juegos-de-agua", "nombre": "Juegos de Agua", "icono": "splash",
      "descripcion": "Diversión refrescante para disfrutar al máximo."},
 ]
+
+# La categoría "Zona Infantil" pasó a ser "Carros de Comida". Sus juegos de ejemplo se ocultan
+# (no se borran) al actualizar una base existente.
+ZONA_INFANTIL_EJEMPLOS = ["piscina-pelotas", "mini-saltarin-baby", "set-mesas-sillas"]
+
+# Respuestas de ejemplo de versiones anteriores, por pregunta. Si la base todavía tiene una de
+# estas (nadie la editó en el admin), se reemplaza por la de BLOQUES al iniciar.
+FAQ_ANTERIORES = {
+    "¿Qué pasa si llueve?": ["Si el clima no permite el uso seguro de los juegos, reprogramamos tu evento sin costo."],
+}
+# Preguntas agregadas después de la primera versión: se crean al iniciar si no existen.
+FAQ_NUEVAS = ["¿Tiene que haber alguien en la entrega y el retiro?"]
+
+# Íconos de ejemplo de versiones anteriores, por categoría. Si una categoría todavía tiene el
+# suyo (nadie lo cambió en el admin), se reemplaza por el de CATEGORIAS al iniciar.
+ICONOS_ANTERIORES = {
+    "juegos-inflables": "castle", "juegos-mecanicos": "gear", "juegos-interactivos": "target",
+    "carros-de-comida": "horse", "juegos-electronicos": "gamepad", "juegos-de-salon": "ball8",
+    "juegos-tipicos": "kite", "juegos-de-agua": "drop",
+}
 
 # Juegos que aparecen en las tarjetas grandes de la portada (máximo 3)
 PORTADA = ["castillo-princesas", "toro-mecanico", "tobogan-acuatico-tropical"]
@@ -115,16 +140,13 @@ JUEGOS = [
      "precio": 60000, "medidas": "5 x 3 m", "edad": "5 años a adultos", "capacidad": "2 personas", "destacado": False,
      "descripcion": "Arco con portero inflable y marcador. Perfecto para torneos de penales."},
 
-    # --- Zona Infantil ---
-    {"slug": "piscina-pelotas", "nombre": "Piscina de Pelotas", "categoria": "zona-infantil",
-     "precio": 35000, "medidas": "3 x 3 m", "edad": "1 a 5 años", "capacidad": "6 niños", "destacado": False,
-     "descripcion": "Piscina acolchada con pelotas de colores sanitizadas. Segura para los más pequeños."},
-    {"slug": "mini-saltarin-baby", "nombre": "Mini Saltarín Baby", "categoria": "zona-infantil",
-     "precio": 35000, "medidas": "3 x 3 m", "edad": "1 a 4 años", "capacidad": "4 niños", "destacado": False,
-     "descripcion": "Paredes bajas, entrada fácil y máxima seguridad para guaguas y niños pequeños."},
-    {"slug": "set-mesas-sillas", "nombre": "Set Mesas y Sillas Infantiles", "categoria": "zona-infantil",
-     "precio": 25000, "medidas": "4 mesas + 24 sillas", "edad": "Infantil", "capacidad": "24 niños", "destacado": False,
-     "descripcion": "Mobiliario infantil colorido para la hora de la torta y la once."},
+    # --- Carros de Comida ---
+    {"slug": "maquina-helados-soft", "nombre": "Máquina de Helados Soft", "categoria": "carros-de-comida",
+     "precio": 80000, "medidas": "", "edad": "Todas las edades", "capacidad": "", "destacado": False,
+     "descripcion": "Máquina de helado soft de tres sabores, con conos y atención en tu evento."},
+    {"slug": "carro-completos", "nombre": "Carro de Completos", "categoria": "carros-de-comida",
+     "precio": 90000, "medidas": "", "edad": "Todas las edades", "capacidad": "", "destacado": False,
+     "descripcion": "El sabor clásico que no puede faltar: completos preparados al momento, con atención en tu evento."},
 
     # --- Electrónicos ---
     {"slug": "simulador-carreras", "nombre": "Simulador de Carreras", "categoria": "juegos-electronicos",

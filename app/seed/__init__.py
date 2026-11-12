@@ -66,6 +66,18 @@ def _bloques():
     if not Bloque.query.first():
         for i, b in enumerate(data.BLOQUES, start=1):
             db.session.add(Bloque(orden=i, **b))
+        return
+    # Base ya creada: actualiza respuestas de ejemplo antiguas y agrega preguntas nuevas
+    faqs = {b.titulo: b for b in Bloque.query.filter_by(tipo="faq").all()}
+    semilla = {b["titulo"]: b for b in data.BLOQUES if b["tipo"] == "faq"}
+    for titulo, anteriores in data.FAQ_ANTERIORES.items():
+        if titulo in faqs and faqs[titulo].texto in anteriores:
+            faqs[titulo].texto = semilla[titulo]["texto"]
+    orden = max([b.orden or 0 for b in faqs.values()], default=0)
+    for titulo in data.FAQ_NUEVAS:
+        if titulo not in faqs:
+            orden += 1
+            db.session.add(Bloque(orden=orden, **semilla[titulo]))
 
 
 def _catalogo():
@@ -83,6 +95,29 @@ def _catalogo():
         juego = Juego.query.filter_by(slug=slug).first()
         if juego:
             juego.en_portada = True
+
+
+def _zona_infantil_a_carros():
+    """Convierte la categoría de ejemplo "Zona Infantil" en "Carros de Comida" (solo si nadie la
+    renombró en el admin) y oculta sus juegos de ejemplo, que ya no corresponden."""
+    cat = Categoria.query.filter_by(slug="zona-infantil", nombre="Zona Infantil").first()
+    if not cat or Categoria.query.filter_by(slug="carros-de-comida").first():
+        return
+    nueva = next(c for c in data.CATEGORIAS if c["slug"] == "carros-de-comida")
+    cat.slug, cat.nombre, cat.descripcion = nueva["slug"], nueva["nombre"], nueva["descripcion"]
+    if cat.icono in ("smile", "horse", "star"):
+        cat.icono = nueva["icono"]
+    for juego in Juego.query.filter(Juego.slug.in_(data.ZONA_INFANTIL_EJEMPLOS), Juego.categoria_id == cat.id):
+        juego.activo = False
+        juego.en_portada = False
+
+
+def _iconos_categorias():
+    """Actualiza el ícono de las categorías que siguen con el de ejemplo de una versión anterior."""
+    actuales = {c["slug"]: c["icono"] for c in data.CATEGORIAS}
+    for cat in Categoria.query.all():
+        if data.ICONOS_ANTERIORES.get(cat.slug) == cat.icono and cat.slug in actuales:
+            cat.icono = actuales[cat.slug]
 
 
 def recargar_catalogo():
@@ -112,7 +147,7 @@ def registrar_comandos(app):
 def inicializar_db():
     db.create_all()
     agregadas = _migrar_columnas()
-    for paso in (_usuarios, _ajustes, _bloques, _catalogo):
+    for paso in (_usuarios, _ajustes, _bloques, _catalogo, _zona_infantil_a_carros, _iconos_categorias):
         paso()
     db.session.flush()
     if ("juego", "en_portada") in agregadas:
