@@ -35,7 +35,8 @@ def dashboard():
                                  por_pagina=POR_PAGINA_ADMIN, solo_activos=False)
     total = catalogo.total_juegos()
     return render_template("admin/dashboard.html", paginacion=paginacion, filtros=f,
-                           total=total, activos=catalogo.total_activos())
+                           total=total, activos=catalogo.total_activos(),
+                           resaltar=request.args.get("resaltar", type=int))
 
 
 def _guardar(juego):
@@ -80,17 +81,28 @@ def _guardar(juego):
     return True
 
 
+def _listado_con_juego(juego):
+    """Vuelve al listado filtrado por la categoría del juego, en la página donde quedó y resaltándolo."""
+    ids = [j.id for j in catalogo.juegos(solo_activos=False, categoria_id=juego.categoria_id)]
+    pagina = ids.index(juego.id) // POR_PAGINA_ADMIN + 1 if juego.id in ids else 1
+    destino = url_listado("admin.dashboard", categoria=juego.categoria_id, pagina=pagina, resaltar=juego.id)
+    return redirect(f"{destino}#juego-{juego.id}")
+
+
 def _formulario(juego, accion):
     if request.method == "POST" and _guardar(juego):
         flash(f"“{juego.nombre}” fue {accion}.", "ok")
-        return redirect(url_for("admin.dashboard"))
+        return _listado_con_juego(juego)
     return render_template("admin/juego_form.html", juego=juego,
                            portada_actual=catalogo.en_portada(excluir_id=juego.id))
 
 
 @bp.route("/juegos/nuevo", methods=["GET", "POST"])
 def juego_nuevo():
-    return _formulario(Juego(activo=True, orden=0), "agregado")
+    # Si se viene desde el listado filtrado, la categoría queda preseleccionada
+    categoria = request.args.get("categoria", type=int)
+    categoria_id = categoria if categoria and db.session.get(Categoria, categoria) else None
+    return _formulario(Juego(activo=True, orden=0, categoria_id=categoria_id), "agregado")
 
 
 @bp.route("/juegos/<int:id>", methods=["GET", "POST"])

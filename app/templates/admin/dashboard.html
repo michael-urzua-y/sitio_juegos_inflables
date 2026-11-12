@@ -4,7 +4,7 @@
 {% set filtros_activos = {"categoria": filtros.categoria or "", "q": filtros.q, "pagina": paginacion.page} %}
 {% block title %}Juegos{% endblock %}
 {% block heading %}Juegos{% endblock %}
-{% block actions %}<a href="{{ url_for('admin.juego_nuevo') }}" class="btn btn--primary">{{ icon("plus") }} Nuevo juego</a>{% endblock %}
+{% block actions %}<a href="{{ url_listado('admin.juego_nuevo', categoria=filtros.categoria) }}" class="btn btn--primary">{{ icon("plus") }} Nuevo juego</a>{% endblock %}
 {% block content %}
 <div class="stats">
   {% for label, valor in [("Total juegos", total), ("Visibles", activos), ("Ocultos", total - activos), ("Categorías", categorias|length)] %}
@@ -40,7 +40,7 @@
     <thead><tr><th>Juego</th><th>Categoría</th><th class="num">Precio</th><th class="num">Orden</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
     <tbody>
       {% for j in paginacion.items %}
-      <tr class="{{ 'is-off' if not j.activo }}">
+      <tr id="juego-{{ j.id }}" class="{{ 'is-off' if not j.activo }}{{ ' is-new' if resaltar == j.id }}">
         <td data-label="Juego">
           <div class="cell-game">
             <img src="{{ imagen_juego(j, 480) }}" alt="" width="64" height="48" loading="lazy">
