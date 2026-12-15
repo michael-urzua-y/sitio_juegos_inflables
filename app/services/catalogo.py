@@ -65,16 +65,10 @@ def destacados(limite=LIMITE_DESTACADOS):
 
 
 def portada(limite=Juego.MAX_PORTADA):
-    """Juegos de las tarjetas grandes de la portada: los marcados "Mostrar en la portada"
-    (en su orden); si faltan, se completa con destacados y luego con el resto."""
-    elegidos = (Juego.query.filter(Juego.activo.is_(True), Juego.en_portada.is_(True))
-                .order_by(Juego.orden, Juego.nombre).limit(limite).all())
-    if len(elegidos) < limite:
-        ids = [j.id for j in elegidos]
-        extra = _ordenados().filter(Juego.destacado.is_(True))
-        extra = extra.filter(Juego.id.notin_(ids)) if ids else extra
-        elegidos += extra.limit(limite - len(elegidos)).all()
-    return _completar(elegidos, limite)
+    """Juegos de las tarjetas grandes de la portada: SOLO los marcados "Mostrar en la portada"
+    (visibles, en su orden). No se completa con otros: si marcas uno, se ve uno."""
+    return (Juego.query.filter(Juego.activo.is_(True), Juego.en_portada.is_(True))
+            .order_by(Juego.orden, Juego.nombre).limit(limite).all())
 
 
 def en_portada(excluir_id=None):

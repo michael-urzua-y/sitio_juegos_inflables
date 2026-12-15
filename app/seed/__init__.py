@@ -33,7 +33,7 @@ def _migrar_columnas():
 def _marcar_portada_inicial():
     """Al crear la columna en_portada, marca los juegos que ya se veían en la portada."""
     from app.services import catalogo
-    for juego in catalogo.portada():
+    for juego in catalogo.destacados(Juego.MAX_PORTADA):
         juego.en_portada = True
 
 

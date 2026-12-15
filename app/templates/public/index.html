@@ -21,10 +21,16 @@
       </ul>
     </div>
     <div class="hero__art" aria-hidden="true">
-      {% for j in portada %}
-      <figure class="hero__img hero__img--{{ loop.index }}">
+      {# Siempre 3 tarjetas: primero los juegos marcados "Mostrar en la portada"; el resto, imagen referencial #}
+      {% for i in range(3) %}
+      {% set j = portada[i] if i < portada|length else none %}
+      <figure class="hero__img hero__img--{{ i + 1 }}">
+        {% if j %}
         {{ img_juego(j, sizes="(max-width: 600px) 60vw, 360px", lazy=false, alt="") }}
         <figcaption>{{ j.nombre }} <b>{{ j.precio|precio }}</b></figcaption>
+        {% else %}
+        <img src="{{ asset('img/placeholders/generico.svg') }}" alt="" width="800" height="600">
+        {% endif %}
       </figure>
       {% endfor %}
     </div>
