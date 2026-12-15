@@ -87,7 +87,12 @@
 <section class="section section--tint" id="faq">
   <div class="container faq">
     {% call section_head("Preguntas frecuentes", "Resolvemos tus dudas", "¿No encuentras lo que buscas? Escríbenos y te ayudamos.", "section__head--left") %}
-      {{ wa_button(label="Hablar por WhatsApp") }}
+      <div class="faq__acciones">
+        {{ wa_button(label="Hablar por WhatsApp") }}
+        {% if negocio.resenas_google %}
+        <a class="btn btn--ghost review-link" href="{{ negocio.resenas_google }}" target="_blank" rel="noopener">{{ icon("star") }} Déjanos tu reseña en Google</a>
+        {% endif %}
+      </div>
     {% endcall %}
     <div class="faq__list">
       {% for b in bloques.faq %}

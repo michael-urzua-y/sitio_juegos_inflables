@@ -10,6 +10,9 @@
         <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ red|capitalize }}">{{ icon(red) }}</a>
         {% endfor %}
       </div>
+      {% if negocio.resenas_google %}
+      <a class="footer__review" href="{{ negocio.resenas_google }}" target="_blank" rel="noopener">{{ icon("star") }} Déjanos tu reseña en Google</a>
+      {% endif %}
     </div>
     <div>
       <h4>Categorías</h4>

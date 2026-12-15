@@ -37,6 +37,7 @@ GRUPOS_CONTACTO = [
     ("Redes sociales", [
         ("instagram", "URL de Instagram", "url"),
         ("facebook", "URL de Facebook", "url"),
+        ("resenas_google", "Link para dejar reseñas en Google", "url"),
     ]),
 ]
 # Validación por clave o por tipo de input: los valores inválidos quedan vacíos

@@ -17,6 +17,8 @@ AJUSTES = {
     "email": "contacto@entretencionessantos.cl",
     "instagram": "https://www.instagram.com/entretenciones.santos/",
     "facebook": "https://facebook.com/",
+    # Link que entrega el Perfil de Empresa de Google en "Pedir opiniones"
+    "resenas_google": "https://g.page/r/CSDhcTETJWnxEBM/review",
     "zona": "Santiago y alrededores",
     "horario": "Lunes a domingo, 9:00 a 21:00",
     # Texto que acompaña a todos los precios (solo texto, no se calcula nada)
@@ -28,6 +30,7 @@ AJUSTES = {
 TEXTOS_ANTERIORES = {
     "slogan": ["Arriendo de juegos inflables para eventos"],
     "instagram": ["https://instagram.com/"],
+    "resenas_google": ["https://share.google/kNLQe6EEVfsACT3Xv"],   # era el link de "Compartir", no el de opiniones
     "hero_titulo": ["Juegos inflables que hacen tu evento *inolvidable*"],
     "hero_subtitulo": [
         "Juegos inflables, toro mecánico, juegos electrónicos, de destreza, de salón, típicos y de "

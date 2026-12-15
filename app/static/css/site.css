@@ -239,6 +239,11 @@ form.search{padding-right:.35rem}
 .social{display:flex;gap:.6rem}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;transition:background .2s,transform .2s}
 .social a:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--primary-600),var(--red))}
+.footer__review{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.6rem 1rem;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:.92rem;transition:background .2s,transform .2s}
+.footer__review .ic{color:var(--sun);fill:var(--sun)}
+.footer__review:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.faq__acciones{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.review-link .ic{color:var(--sun);fill:var(--sun)}
 .footer__bottom{border-top:1px solid rgba(255,255,255,.08);padding:1.25rem 0;font-size:.85rem}
 .footer__bottom-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .footer__bottom p{margin:0}
