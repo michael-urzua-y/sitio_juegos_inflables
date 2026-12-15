@@ -232,3 +232,6 @@ body{background:var(--tint)}
   .table .cell-actions{width:auto}
   .table .actions{justify-content:flex-start;padding-top:.6rem}
 }
+
+.check--off{opacity:.55;cursor:not-allowed}
+.check--off input{cursor:not-allowed}

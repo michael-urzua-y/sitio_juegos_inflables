@@ -62,11 +62,18 @@
       <h2>Publicación</h2>
       {{ check("activo", "Visible en el sitio", juego.activo) }}
       {{ check("destacado", "Destacado (“Más pedido”)", juego.destacado) }}
-      {{ check("en_portada", "Mostrar en la portada (tarjetas grandes, máx. " ~ juego.MAX_PORTADA ~ ")", request.form.get("en_portada") if request.method == "POST" else juego.en_portada) }}
+      {% set portada_marcado = request.form.get("en_portada") if request.method == "POST" else juego.en_portada %}
+      {# Con la portada llena, la casilla queda bloqueada hasta desmarcar otro juego (el servidor también lo valida) #}
+      {% set portada_llena = portada_actual|length >= juego.MAX_PORTADA and not portada_marcado %}
+      <label class="check{{ ' check--off' if portada_llena }}">
+        <input type="checkbox" name="en_portada" value="1" {{ 'checked' if portada_marcado }} {{ 'disabled' if portada_llena }}>
+        Mostrar en la portada (tarjetas grandes, máx. {{ juego.MAX_PORTADA }})
+      </label>
       <p class="muted small portada-info">
-        {% if portada_actual %}En portada ahora ({{ portada_actual|length }}/{{ juego.MAX_PORTADA }}):
-          {% for p in portada_actual %}<a href="{{ url_for('admin.juego_editar', id=p.id) }}">{{ p.nombre }}</a>{{ ", " if not loop.last }}{% endfor %}
+        {% if portada_llena %}<strong>La portada ya tiene {{ juego.MAX_PORTADA }} juegos.</strong> Para poner este, primero desmarca uno de estos:
+        {% elif portada_actual %}En portada ahora ({{ portada_actual|length }}/{{ juego.MAX_PORTADA }}):
         {% else %}Aún no hay juegos elegidos para la portada.{% endif %}
+        {% for p in portada_actual %}<a href="{{ url_for('admin.juego_editar', id=p.id) }}">{{ p.nombre }}</a>{{ ", " if not loop.last }}{% endfor %}
       </p>
       <div {% if siguientes %}data-orden-siguiente="{{ siguientes|tojson|forceescape }}"{% endif %}>
         {{ field("orden", "Orden dentro de su categoría", request.form.get("orden", juego.orden or 0), type="number", min=-999, max=999) }}
