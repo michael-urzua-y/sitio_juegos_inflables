@@ -15,6 +15,18 @@
 </label>
 {%- endmacro %}
 
+{% macro money(name, label, value="", cls="") -%}
+{# Monto en pesos: signo $ fijo y punto de miles mientras se escribe (admin.js, data-moneda).
+   El servidor acepta "50.000" o "$50.000" (a_entero quita todo lo que no sea dígito). #}
+{%- set digitos = (value|string)|select("in", "0123456789")|join %}
+<label class="field {{ cls }}"><span>{{ label }}</span>
+  <span class="money">
+    <span class="money__sign" aria-hidden="true">$</span>
+    <input type="text" name="{{ name }}" value="{{ '{:,}'.format(digitos|int).replace(',', '.') if digitos else '' }}" inputmode="numeric" autocomplete="off" data-moneda {% for k, v in kwargs.items() %}{{ k }}{% if v is not sameas true %}="{{ v }}"{% endif %} {% endfor %}>
+  </span>
+</label>
+{%- endmacro %}
+
 {% macro select(name, label, opciones, seleccionado, cls="") -%}
 {# opciones: lista de (valor, etiqueta) #}
 <label class="field {{ cls }}"><span>{{ label }}</span>

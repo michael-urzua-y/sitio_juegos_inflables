@@ -118,4 +118,21 @@
       mensaje("“" + f.name + "” lista. Se ajustará y optimizará al guardar.", "ok");
     });
   }
+
+  /* ---------- Montos en pesos: punto de miles mientras se escribe ---------- */
+  var miles = function (digitos) { return digitos.replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+  document.querySelectorAll("input[data-moneda]").forEach(function (input) {
+    input.addEventListener("input", function () {
+      // Cuenta los dígitos que hay antes del cursor para dejarlo en el mismo lugar después de formatear
+      var antes = input.value.slice(0, input.selectionStart).replace(/\D/g, "").length;
+      var digitos = input.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+      input.value = miles(digitos);
+      var pos = 0, vistos = 0;
+      while (pos < input.value.length && vistos < antes) {
+        if (/\d/.test(input.value[pos])) vistos++;
+        pos++;
+      }
+      input.setSelectionRange(pos, pos);
+    });
+  });
 })();

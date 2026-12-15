@@ -1,6 +1,6 @@
 {% extends "admin/base.html" %}
 {% from "macros/ui.html" import icon with context %}
-{% from "macros/forms.html" import csrf, field, select, check %}
+{% from "macros/forms.html" import csrf, field, money, select, check %}
 {% set nuevo = not juego.id %}
 {# Si el POST falló, se re-muestran los valores enviados #}
 {% macro v(campo) %}{{ request.form.get(campo, juego[campo] if juego[campo] is not none else '') }}{% endmacro %}
@@ -31,8 +31,8 @@
         <p class="cat-select__msg" data-cat-msg role="status" hidden></p>
       </div>
       <div>
-        {{ field("precio", "Precio (CLP) *", v("precio"), inputmode="numeric", placeholder="45000", required=true, maxlength=12) }}
-        <p class="muted small field-help">Escribe solo el valor. En el sitio se mostrará como “$45.000{{ (' ' ~ negocio.precio_sufijo) if negocio.precio_sufijo }}”.</p>
+        {{ money("precio", "Precio (CLP) *", v("precio"), placeholder="45.000", required=true, maxlength=14) }}
+        <p class="muted small field-help">Escribe solo números: los puntos de miles se ponen solos. En el sitio se mostrará como “$45.000{{ (' ' ~ negocio.precio_sufijo) if negocio.precio_sufijo }}”.</p>
       </div>
     </div>
     {{ field("descripcion", "Descripción", v("descripcion"), type="textarea", rows=4, maxlength=2000) }}

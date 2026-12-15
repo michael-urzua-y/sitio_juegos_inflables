@@ -111,6 +111,9 @@ body{background:var(--tint)}
 .badge--star{background:#FFF7ED;color:#C2410C}
 .badge--portada{background:var(--primary-50);color:var(--primary)}
 .field-help{margin:-.4rem 0 .75rem}
+.money{position:relative;display:block}
+.money__sign{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ink-2);pointer-events:none}
+.field .money input{padding-left:1.9rem;font-variant-numeric:tabular-nums}
 .upload-help{margin:.6rem 0 .75rem;line-height:1.5}
 .upload-help--ok{color:#166534;font-weight:600}
 .upload-help--error{color:#B91C1C;font-weight:600}
