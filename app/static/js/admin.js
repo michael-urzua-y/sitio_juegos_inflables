@@ -135,4 +135,20 @@
       input.setSelectionRange(pos, pos);
     });
   });
+
+  /* ---------- Juego nuevo: el orden sigue a la categoría elegida (hasta que se escriba a mano) ---------- */
+  var cajaOrden = document.querySelector("[data-orden-siguiente]");
+  if (cajaOrden) {
+    var siguientes = {};
+    try { siguientes = JSON.parse(cajaOrden.dataset.ordenSiguiente); } catch (e) { siguientes = {}; }
+    var orden = cajaOrden.querySelector('input[name="orden"]');
+    var categoria = document.querySelector('select[name="categoria_id"]');
+    var aMano = false;
+    if (orden && categoria) {
+      orden.addEventListener("input", function () { aMano = true; });
+      categoria.addEventListener("change", function () {
+        if (!aMano) orden.value = siguientes[categoria.value] || 1;   // categoría recién creada: queda primera
+      });
+    }
+  }
 })();

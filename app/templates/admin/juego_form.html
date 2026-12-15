@@ -68,8 +68,10 @@
           {% for p in portada_actual %}<a href="{{ url_for('admin.juego_editar', id=p.id) }}">{{ p.nombre }}</a>{{ ", " if not loop.last }}{% endfor %}
         {% else %}Aún no hay juegos elegidos para la portada.{% endif %}
       </p>
-      {{ field("orden", "Orden dentro de su categoría", juego.orden or 0, type="number", min=-999, max=999) }}
-      <p class="muted small">Número menor aparece primero.</p>
+      <div {% if siguientes %}data-orden-siguiente="{{ siguientes|tojson|forceescape }}"{% endif %}>
+        {{ field("orden", "Orden dentro de su categoría", request.form.get("orden", juego.orden or 0), type="number", min=-999, max=999) }}
+        <p class="muted small">Número menor aparece primero.{% if siguientes %} Viene puesto el siguiente de su categoría, para que quede al final; cámbialo solo si quieres moverlo.{% endif %}</p>
+      </div>
     </div>
     <div class="form-actions">
       <a href="{{ url_for('admin.dashboard') }}" class="btn btn--ghost">Cancelar</a>

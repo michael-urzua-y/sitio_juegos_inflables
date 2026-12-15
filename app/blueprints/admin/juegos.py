@@ -89,12 +89,19 @@ def _listado_con_juego(juego):
     return redirect(f"{destino}#juego-{juego.id}")
 
 
+def _siguiente_orden():
+    """Por categoría, el orden que deja a un juego nuevo al final: el mayor orden actual + 1 (o 1 si está vacía)."""
+    maximos = dict(db.session.query(Juego.categoria_id, db.func.max(Juego.orden)).group_by(Juego.categoria_id).all())
+    return {c.id: (maximos.get(c.id) or 0) + 1 for c in catalogo.categorias()}
+
+
 def _formulario(juego, accion):
     if request.method == "POST" and _guardar(juego):
         flash(f"“{juego.nombre}” fue {accion}.", "ok")
         return _listado_con_juego(juego)
     return render_template("admin/juego_form.html", juego=juego,
-                           portada_actual=catalogo.en_portada(excluir_id=juego.id))
+                           portada_actual=catalogo.en_portada(excluir_id=juego.id),
+                           siguientes=_siguiente_orden() if juego.id is None else None)
 
 
 @bp.route("/juegos/nuevo", methods=["GET", "POST"])
@@ -102,7 +109,10 @@ def juego_nuevo():
     # Si se viene desde el listado filtrado, la categoría queda preseleccionada
     categoria = request.args.get("categoria", type=int)
     categoria_id = categoria if categoria and db.session.get(Categoria, categoria) else None
-    return _formulario(Juego(activo=True, orden=0, categoria_id=categoria_id), "agregado")
+    # El orden parte al final de la categoría, para no desordenar los juegos que ya están
+    siguientes = _siguiente_orden()
+    inicial = categoria_id or next(iter(siguientes), None)
+    return _formulario(Juego(activo=True, orden=siguientes.get(inicial, 1), categoria_id=categoria_id), "agregado")
 
 
 @bp.route("/juegos/<int:id>", methods=["GET", "POST"])
